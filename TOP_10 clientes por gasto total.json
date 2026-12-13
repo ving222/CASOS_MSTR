@@ -1,0 +1,60 @@
+[{
+  "Nombre_cliente": "Lars Anderson",
+  "Pais": "Suecia",
+  "Número_total_de_pedidos_realizados": 2,
+  "Monto_total_gastado": 3699.95
+},
+{
+  "Nombre_cliente": "María García",
+  "Pais": "España",
+  "Número_total_de_pedidos_realizados": 4,
+  "Monto_total_gastado": 3599.95
+},
+{
+  "Nombre_cliente": "Ana Silva",
+  "Pais": "Brasil",
+  "Número_total_de_pedidos_realizados": 3,
+  "Monto_total_gastado": 3349.94
+},
+{
+  "Nombre_cliente": "John Smith",
+  "Pais": "USA",
+  "Número_total_de_pedidos_realizados": 3,
+  "Monto_total_gastado": 3299.9700000000003
+},
+{
+  "Nombre_cliente": "Klaus Mueller",
+  "Pais": "Alemania",
+  "Número_total_de_pedidos_realizados": 2,
+  "Monto_total_gastado": 3299.95
+},
+{
+  "Nombre_cliente": "Emma Johnson",
+  "Pais": "UK",
+  "Número_total_de_pedidos_realizados": 2,
+  "Monto_total_gastado": 3049.96
+},
+{
+  "Nombre_cliente": "Pierre Dubois",
+  "Pais": "Francia",
+  "Número_total_de_pedidos_realizados": 3,
+  "Monto_total_gastado": 2899.95
+},
+{
+  "Nombre_cliente": "Yuki Tanaka",
+  "Pais": "Japón",
+  "Número_total_de_pedidos_realizados": 2,
+  "Monto_total_gastado": 2749.96
+},
+{
+  "Nombre_cliente": "Hans Schmidt",
+  "Pais": "Alemania",
+  "Número_total_de_pedidos_realizados": 1,
+  "Monto_total_gastado": 2299.96
+},
+{
+  "Nombre_cliente": "Sofia Rossi",
+  "Pais": "Italia",
+  "Número_total_de_pedidos_realizados": 2,
+  "Monto_total_gastado": 1979.96
+}]
