@@ -1,0 +1,318 @@
+{
+    "type": "MySQLNotebook",
+    "version": "1.0",
+    "caption": "DB Notebook",
+    "content": "\\about\nuse ecommerce_db;\n-- =========================================================================\n-- Autor: Maikol Vazquez Rivas\n-- Fecha: Junio 2026\n-- Análisis 1: TOP 10 clientes por gasto total \n-- Objetivo: Identificar los 10 clientes que más han gastado en la plataforma. \n-- Información a mostrar: \n-- ● Nombre del cliente \n-- ● País \n-- ● Número total de pedidos realizados \n-- ● Monto total gastado \n-- ● Ordenado por monto total (descendente)\n-- =========================================================================\n\nSELECT \n    c.nombre AS Nombre_Cliente,\n    c.pais AS Pais,\n    COUNT(id_pedido) AS Numero_total_de_pedidos_realizados,\n    SUM(o.total) AS Monto_total_gastado\nfrom customers c\nINNER JOIN orders o\n    on c.id_cliente = o.id_cliente\nGROUP BY c.id_cliente, c.nombre, c.pais\nORDER BY Monto_total_gastado DESC\nLIMIT 10;\n",
+    "options": {
+        "tabSize": 4,
+        "indentSize": 4,
+        "insertSpaces": true,
+        "defaultEOL": "LF",
+        "trimAutoWhitespace": true
+    },
+    "viewState": {
+        "cursorState": [
+            {
+                "inSelectionMode": false,
+                "selectionStart": {
+                    "lineNumber": 13,
+                    "column": 44
+                },
+                "position": {
+                    "lineNumber": 13,
+                    "column": 44
+                }
+            }
+        ],
+        "viewState": {
+            "scrollLeft": 0,
+            "firstPosition": {
+                "lineNumber": 1,
+                "column": 1
+            },
+            "firstPositionDeltaTop": 0
+        },
+        "contributionsState": {
+            "editor.contrib.folding": {},
+            "editor.contrib.wordHighlighter": false
+        }
+    },
+    "contexts": [
+        {
+            "state": {
+                "start": 1,
+                "end": 1,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "content": "Welcome to the MySQL Shell - DB Notebook.\n\nPress Ctrl+Enter to execute the code block.\n\nExecute \\sql to switch to SQL, \\js to JavaScript and \\ts to TypeScript mode.\nExecute \\help or \\? for help;",
+                            "language": "ansi"
+                        }
+                    ]
+                },
+                "currentHeight": 122,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 6
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 2,
+                "end": 2,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "de918273-3d17-4fc0-ed32-f3e02d62b720",
+                            "content": "OK, 0 records retrieved in 1.483ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 17
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 17,
+                            "length": 0
+                        },
+                        "contentStart": 16,
+                        "state": 3
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 3,
+                "end": 26,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "871d88a8-1a81-467f-ad58-cc544df5a4bd"
+                    ]
+                },
+                "currentHeight": 317,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 824
+                        },
+                        "contentStart": 509,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "fa64dbda-ae58-4e47-8d14-9f714738377a",
+                    "resultId": "871d88a8-1a81-467f-ad58-cc544df5a4bd",
+                    "rows": [
+                        {
+                            "0": "Lars Anderson",
+                            "1": "Suecia",
+                            "2": 2,
+                            "3": "3699.95"
+                        },
+                        {
+                            "0": "María García",
+                            "1": "España",
+                            "2": 4,
+                            "3": "3599.95"
+                        },
+                        {
+                            "0": "Ana Silva",
+                            "1": "Brasil",
+                            "2": 3,
+                            "3": "3349.94"
+                        },
+                        {
+                            "0": "John Smith",
+                            "1": "USA",
+                            "2": 3,
+                            "3": "3299.97"
+                        },
+                        {
+                            "0": "Klaus Mueller",
+                            "1": "Alemania",
+                            "2": 2,
+                            "3": "3299.95"
+                        },
+                        {
+                            "0": "Emma Johnson",
+                            "1": "UK",
+                            "2": 2,
+                            "3": "3049.96"
+                        },
+                        {
+                            "0": "Pierre Dubois",
+                            "1": "Francia",
+                            "2": 3,
+                            "3": "2899.95"
+                        },
+                        {
+                            "0": "Yuki Tanaka",
+                            "1": "Japón",
+                            "2": 2,
+                            "3": "2749.96"
+                        },
+                        {
+                            "0": "Hans Schmidt",
+                            "1": "Alemania",
+                            "2": 1,
+                            "3": "2299.96"
+                        },
+                        {
+                            "0": "Sofia Rossi",
+                            "1": "Italia",
+                            "2": 2,
+                            "3": "1979.96"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "Nombre_Cliente",
+                            "field": "0",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "Pais",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "Numero_total_de_pedidos_realizados",
+                            "field": "2",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "Monto_total_gastado",
+                            "field": "3",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 10 records retrieved in 1.862ms"
+                    },
+                    "totalRowCount": 10,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "-- Análisis 1: TOP 10 clientes por gasto total \n-- Objetivo: Identificar los 10 clientes que más han gastado en la plataforma. \n-- Información a mostrar: \n-- ● Nombre del cliente \n-- ● País \n-- ● Número total de pedidos realizados \n-- ● Monto total gastado \n-- ● Ordenado por monto total (descendente)\n\n-- Aquí abajo empezarías a escribir tu consulta SQL:\nSELECT \n    c.nombre AS Nombre_Cliente,\n    c.pais AS Pais,\n    COUNT(id_pedido) AS Numero_total_de_pedidos_realizados,\n    SUM(o.total) AS Monto_total_gastado\nfrom customers c\nINNER JOIN orders o\n    on c.id_cliente = o.id_cliente\nGROUP BY c.id_cliente, c.nombre, c.pais\nORDER BY Monto_total_gastado DESC\nLIMIT 10",
+                    "updatable": false,
+                    "fullTableName": ""
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 27,
+                "end": 27,
+                "language": "mysql",
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 0
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        }
+    ]
+}
