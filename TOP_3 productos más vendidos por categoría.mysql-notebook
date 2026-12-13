@@ -1,0 +1,180 @@
+{
+    "type": "MySQLNotebook",
+    "version": "1.0",
+    "caption": "DB Notebook",
+    "content": "\\about\nuse ecommerce_db;\n\n-- =========================================================================\n-- Autor: Maikol Vazquez Rivas\n-- Fecha: Junio 2026\n-- Análisis 1: TOP 3 productos mas vendidos por categoria \n-- Objetivo:  Identificar los 3 productos más vendidos en cada categoría de productos. \n-- Información a mostrar: \n-- ● Categoria del producto \n-- ● Nombre del producto\n-- ● Cantidad total vendida \n-- ● Ingresos totales generados \n-- ● Solo mostrar el TOP 3 por cada categoria\n-- =========================================================================\n\n\nSELECT \n    categoria, \n    nombre_producto, \n    cantidad_total_vendida, \n    ingresos_totales\nFROM (\n    SELECT \n        p.categoria AS categoria,\n        p.nombre_producto AS nombre_producto,\n        -- CAST asegura que MySQL sume el valor numérico exacto sin errores de redondeo ocultos\n        SUM(CAST(d.cantidad AS SIGNED)) AS cantidad_total_vendida,\n        SUM(CAST(d.cantidad AS DECIMAL(10,2)) * CAST(d.precio_unitario AS DECIMAL(10,2))) AS ingresos_totales,\n        ROW_NUMBER() OVER (\n            PARTITION BY p.categoria \n            ORDER BY SUM(CAST(d.cantidad AS SIGNED)) DESC, p.nombre_producto ASC\n        ) AS ranking\n    FROM \n        products p\n   INNER JOIN \n        order_details d ON TRIM(p.id_producto) = TRIM(d.id_producto)\n    GROUP BY \n        p.id_producto, p.categoria, p.nombre_producto\n) AS subconsulta_productos\nWHERE \n    ranking <= 3\nORDER BY \n    categoria ASC, \n    cantidad_total_vendida DESC;\n\n",
+    "options": {
+        "tabSize": 4,
+        "indentSize": 4,
+        "insertSpaces": true,
+        "defaultEOL": "LF",
+        "trimAutoWhitespace": true
+    },
+    "viewState": {
+        "cursorState": [
+            {
+                "inSelectionMode": false,
+                "selectionStart": {
+                    "lineNumber": 43,
+                    "column": 10
+                },
+                "position": {
+                    "lineNumber": 43,
+                    "column": 10
+                }
+            }
+        ],
+        "viewState": {
+            "scrollLeft": 0,
+            "firstPosition": {
+                "lineNumber": 13,
+                "column": 1
+            },
+            "firstPositionDeltaTop": -6
+        },
+        "contributionsState": {
+            "editor.contrib.folding": {},
+            "editor.contrib.wordHighlighter": false
+        }
+    },
+    "contexts": [
+        {
+            "state": {
+                "start": 1,
+                "end": 1,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "content": "Welcome to the MySQL Shell - DB Notebook.\n\nPress Ctrl+Enter to execute the code block.\n\nExecute \\sql to switch to SQL, \\js to JavaScript and \\ts to TypeScript mode.\nExecute \\help or \\? for help;",
+                            "language": "ansi"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 6
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 2,
+                "end": 17,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "8897ed94-830d-4769-ae87-5edc0f41a1fc",
+                            "content": "OK, 0 records retrieved in 6.111ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 1,
+                            "resultId": "df871cda-cbd8-4a82-f253-73ffd5b0e382",
+                            "content": "OK, 0 records retrieved in 2.01ms"
+                        }
+                    ]
+                },
+                "currentHeight": 46,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 17
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 17,
+                            "length": 545
+                        },
+                        "contentStart": 16,
+                        "state": 3
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 18,
+                "end": 45,
+                "language": "mysql",
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 931
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 46,
+                "end": 46,
+                "language": "mysql",
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 0
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 47,
+                "end": 47,
+                "language": "mysql",
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 0
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        }
+    ]
+}
